@@ -7,8 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class BarangController extends Controller
+
 {
-    
     public function index(Request $request)
     {
         $keyword = $request->keyword;
@@ -47,8 +47,6 @@ class BarangController extends Controller
         ));
     }
 
-
-    // BARU: halaman Barang Ditemukan
     public function ditemukan()
     {
         $barangs = Barang::where('status', 'Ditemukan')
@@ -79,7 +77,6 @@ class BarangController extends Controller
         );
     }
 
-
     public function edit(Barang $barang)
     {
         return view('barang.edit', compact('barang'));
@@ -90,13 +87,10 @@ class BarangController extends Controller
         $data = $this->validasi($request);
 
         if ($request->hasFile('foto')) {
-
-            // Hapus foto lama jika ada
             if ($barang->foto && Storage::disk('public')->exists($barang->foto)) {
                 Storage::disk('public')->delete($barang->foto);
             }
 
-            // Simpan foto baru
             $data['foto'] = $request->file('foto')->store('foto-barang', 'public');
         }
 
@@ -110,7 +104,6 @@ class BarangController extends Controller
 
     public function destroy(Barang $barang)
     {
-        // Hapus foto barang jika ada
         if ($barang->foto && Storage::disk('public')->exists($barang->foto)) {
             Storage::disk('public')->delete($barang->foto);
         }
@@ -122,7 +115,6 @@ class BarangController extends Controller
             'Barang berhasil dihapus.'
         );
     }
-
 
     private function validasi(Request $request): array
     {
@@ -136,4 +128,5 @@ class BarangController extends Controller
             'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
     }
+    
 }

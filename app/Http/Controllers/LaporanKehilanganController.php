@@ -9,16 +9,11 @@ use Illuminate\Support\Facades\Auth;
 class LaporanKehilanganController extends Controller
 
 {
-
-
-    // Menampilkan formulir laporan kehilangan
     public function create()
     {
         return view('user.laporan.create');
     }
 
-
-    // Menyimpan laporan kehilangan
     public function store(Request $request)
     {
         $request->validate([
@@ -51,8 +46,6 @@ class LaporanKehilanganController extends Controller
             ->with('success', 'Laporan kehilangan berhasil dikirim.');
     }
 
-
-    // Menampilkan riwayat laporan milik User
     public function index()
     {
         $laporan = LaporanKehilangan::where('user_id', Auth::id())
@@ -62,13 +55,8 @@ class LaporanKehilanganController extends Controller
         return view('user.laporan.index', compact('laporan'));
     }
 
-
-    // Menampilkan semua laporan kehilangan untuk Admin
     public function adminIndex()
     {
-
-        // Memastikan hanya Admin yang bisa mengakses
-        
         if (Auth::user()->role !== 'admin') {
             abort(403, 'Kamu tidak memiliki akses.');
         }
@@ -77,19 +65,13 @@ class LaporanKehilanganController extends Controller
             ->latest()
             ->get();
 
-
-        // Menghitung jumlah seluruh laporan kehilangan
         $total = $laporan->count();
 
         return view('barang-hilang.index', compact('laporan', 'total'));
     }
 
-
-    // BARU: Mengubah status laporan (khusus Admin)
     public function updateStatus(Request $request, LaporanKehilangan $laporan)
     {
-        // Memastikan hanya Admin yang bisa mengubah status
-
         if (Auth::user()->role !== 'admin') {
             abort(403, 'Kamu tidak memiliki akses.');
         }
@@ -104,6 +86,5 @@ class LaporanKehilanganController extends Controller
 
         return back()->with('success', 'Status laporan berhasil diperbarui.');
     }
-
-
+    
 }
